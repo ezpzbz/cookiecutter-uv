@@ -87,6 +87,10 @@ def test_flat_mypy_mkdocs_project_passes_check_and_tests(bake):
 @pytest.mark.slow
 def test_post_gen_hook_inits_repo_and_commits(bake, monkeypatch):
     monkeypatch.delenv("COOKIECUTTER_SKIP_POST")
+    # CI runners have no git identity, which makes the hook's first commit fail.
+    for var in ("GIT_AUTHOR", "GIT_COMMITTER"):
+        monkeypatch.setenv(f"{var}_NAME", "Test")
+        monkeypatch.setenv(f"{var}_EMAIL", "test@example.com")
     project = bake()
     assert project.has_dir(".git")
     assert (project.path / "uv.lock").is_file()
