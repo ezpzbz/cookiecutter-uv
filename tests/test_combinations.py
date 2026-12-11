@@ -36,6 +36,7 @@ DEFAULTS = {
     "dockerfile": "n",
     "devcontainer": "n",
     "type_checker": "ty",
+    "agent_files": "y",
 }
 
 

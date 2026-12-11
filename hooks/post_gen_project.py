@@ -39,6 +39,12 @@ if __name__ == "__main__":
         remove_file("mkdocs.yml")
         remove_file("zensical.toml")
 
+    if "{{cookiecutter.agent_files}}" != "y":
+        remove_file("AGENTS.md")
+        remove_file("CLAUDE.md")
+        remove_dir(".claude")
+        remove_dir(".cursor")
+
     if "{{cookiecutter.dockerfile}}" != "y":
         remove_file("Dockerfile")
 
