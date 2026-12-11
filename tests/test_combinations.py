@@ -27,15 +27,15 @@ COMBINATIONS = [
 
 # Defaults from cookiecutter.json (first item in each list)
 DEFAULTS = {
-    "layout": "flat",
+    "layout": "src",
     "include_github_actions": "y",
-    "publish_to_pypi": "y",
+    "publish_to_pypi": "n",
     "deptry": "y",
-    "docs_tool": "mkdocs",
-    "codecov": "y",
-    "dockerfile": "y",
-    "devcontainer": "y",
-    "type_checker": "mypy",
+    "docs_tool": "none",
+    "codecov": "n",
+    "dockerfile": "n",
+    "devcontainer": "n",
+    "type_checker": "ty",
 }
 
 

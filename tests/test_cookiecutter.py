@@ -15,7 +15,7 @@ def test_cicd_contains_pypi_secrets(bake):
 
 
 def test_dont_publish(bake):
-    project = bake(publish_to_pypi="n")
+    project = bake(publish_to_pypi="n", docs_tool="mkdocs")
     assert project.is_valid_yaml(".github/workflows/on-release-main.yml")
     assert not project.file_contains(".github/workflows/on-release-main.yml", "make build-and-publish")
 
@@ -42,7 +42,7 @@ def test_zensical(bake):
 
 
 def test_no_docs_tool(bake):
-    project = bake(docs_tool="none")
+    project = bake(docs_tool="none", publish_to_pypi="y")
     assert project.is_valid_yaml(".github/workflows/on-release-main.yml")
     assert not project.file_contains(".github/workflows/on-release-main.yml", "mkdocs gh-deploy")
     assert not project.file_contains("Makefile", "docs:")

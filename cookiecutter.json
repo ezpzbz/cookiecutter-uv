@@ -1,46 +1,46 @@
 {
-  "author": "Florian Maas",
-  "email": "foo@email.com",
-  "author_github_handle": "fpgmaas",
+  "author": "Pezh Zarabadi",
+  "email": "pzarabadip@gmail.com",
+  "author_github_handle": "ezpzbz",
   "project_name": "example-project",
   "project_slug": "{{cookiecutter.project_name|lower|replace('-', '_')}}",
-  "project_description": "This is a template repository for Python projects that use uv for their dependency management.",
+  "project_description": "TODO: describe the project",
   "layout": [
-    "flat",
-    "src"
+    "src",
+    "flat"
   ],
   "include_github_actions": [
     "y",
     "n"
   ],
   "publish_to_pypi": [
-    "y",
-    "n"
+    "n",
+    "y"
   ],
   "deptry": [
     "y",
     "n"
   ],
   "docs_tool": [
+    "none",
     "mkdocs",
-    "zensical",
-    "none"
+    "zensical"
   ],
   "codecov": [
-    "y",
-    "n"
+    "n",
+    "y"
   ],
   "dockerfile": [
-    "y",
-    "n"
+    "n",
+    "y"
   ],
   "devcontainer": [
-    "y",
-    "n"
+    "n",
+    "y"
   ],
   "type_checker": [
-    "mypy",
-    "ty"
+    "ty",
+    "mypy"
   ],
   "open_source_license": [
     "MIT license",

@@ -31,6 +31,51 @@ This is a modern Cookiecutter template that can be used to initiate a Python pro
 
 ---
 
+## This is a personal fork
+
+Fork of [osprey-oss/cookiecutter-uv](https://github.com/osprey-oss/cookiecutter-uv) (originally `fpgmaas/cookiecutter-uv`). Upstream features and options are all still available. Differences:
+
+- Author, email and GitHub handle are preset in `cookiecutter.json`.
+- Preferred choice is first in each list (the cookiecutter default): `src` layout, `ty`, no docs tool, MIT, no PyPI publishing, no codecov, no Dockerfile, no devcontainer, deptry and GitHub Actions on.
+- `project_description` defaults to a TODO placeholder.
+
+### Generate a project
+
+```bash
+# interactive, my defaults already preselected
+uvx cookiecutter https://github.com/ezpzbz/cookiecutter-uv.git
+
+# non-interactive, only the project name
+uvx cookiecutter https://github.com/ezpzbz/cookiecutter-uv.git --no-input project_name=my-new-thing
+```
+
+Optional shell helper:
+
+```bash
+newpy() { uvx cookiecutter https://github.com/ezpzbz/cookiecutter-uv.git --no-input project_name="$1"; }
+```
+
+### Per-machine overrides
+
+`~/.cookiecutterrc` overrides `cookiecutter.json`, so the JSON can stay generic if the fork is ever shared:
+
+```yaml
+default_context:
+  author: "..."
+  email: "..."
+```
+
+### Pulling upstream changes
+
+```bash
+git remote add upstream https://github.com/osprey-oss/cookiecutter-uv.git  # once
+git fetch upstream && git merge upstream/main
+```
+
+Then re-run the tests. Conflicts are most likely in `cookiecutter.json` (keep my defaults, take upstream's structural changes) and the template `README.md`.
+
+---
+
 ## Quickstart
 
 On your local machine, navigate to the directory in which you want to
