@@ -82,3 +82,15 @@ def test_flat_mypy_mkdocs_project_passes_check_and_tests(bake):
     project.install()
     project.run_tests()
     project.run_check()
+
+
+@pytest.mark.slow
+def test_post_gen_hook_inits_repo_and_commits(bake, monkeypatch):
+    monkeypatch.delenv("COOKIECUTTER_SKIP_POST")
+    project = bake()
+    assert project.has_dir(".git")
+    assert (project.path / "uv.lock").is_file()
+    assert project.has_file(".git/hooks/pre-commit")
+    log = project.run("git log --format=%s", check=True).stdout.splitlines()
+    assert log == ["chore: initial commit from cookiecutter-uv fork"]
+    assert project.run("git status --porcelain").stdout == ""

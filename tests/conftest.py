@@ -122,3 +122,9 @@ def bake(cookies):
         return project
 
     return _bake
+
+
+@pytest.fixture(autouse=True)
+def skip_post_gen_setup(monkeypatch):
+    """Skip git init, uv sync and the first commit in the post-generation hook for speed."""
+    monkeypatch.setenv("COOKIECUTTER_SKIP_POST", "1")

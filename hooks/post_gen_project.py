@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import os
 import shutil
+import subprocess
+import sys
 
 PROJECT_DIRECTORY = os.path.realpath(os.path.curdir)
 
@@ -21,6 +23,38 @@ def move_file(filepath: str, target: str) -> None:
 
 def move_dir(src: str, target: str) -> None:
     shutil.move(os.path.join(PROJECT_DIRECTORY, src), os.path.join(PROJECT_DIRECTORY, target))
+
+
+def run_step(description: str, command: list[str]) -> bool:
+    """Run a setup command; never abort project generation on failure."""
+    try:
+        subprocess.run(command, cwd=PROJECT_DIRECTORY, check=True, capture_output=True, timeout=300)  # noqa: S603
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"WARNING: {description} failed, skipping: {e}", file=sys.stderr)
+        return False
+    return True
+
+
+def setup_repository() -> None:
+    """Init git, sync dependencies, install pre-commit and make the first commit."""
+    if os.environ.get("COOKIECUTTER_SKIP_POST") == "1":
+        return
+    has_git = shutil.which("git") is not None
+    if has_git and not os.path.isdir(os.path.join(PROJECT_DIRECTORY, ".git")):
+        run_step("git init", ["git", "init", "-b", "main"])
+    if shutil.which("uv") is not None:
+        run_step("uv sync", ["uv", "sync"])
+        if has_git and os.path.isfile(os.path.join(PROJECT_DIRECTORY, ".pre-commit-config.yaml")):
+            run_step("pre-commit install", ["uv", "run", "pre-commit", "install"])
+    if has_git and os.path.isdir(os.path.join(PROJECT_DIRECTORY, ".git")):
+        # Only commit when the repo has no commits yet; --no-verify because hooks may reformat files.
+        head = ["git", "rev-parse", "--verify", "HEAD"]
+        has_commits = subprocess.run(head, cwd=PROJECT_DIRECTORY, capture_output=True).returncode == 0  # noqa: S603
+        if not has_commits and run_step("git add", ["git", "add", "-A"]):
+            run_step(
+                "first commit",
+                ["git", "commit", "--no-verify", "-m", "chore: initial commit from cookiecutter-uv fork"],
+            )
 
 
 if __name__ == "__main__":
@@ -102,3 +136,5 @@ if __name__ == "__main__":
         if os.path.isdir("src"):
             remove_dir("src")
         move_dir("{{cookiecutter.project_slug}}", os.path.join("src", "{{cookiecutter.project_slug}}"))
+
+    setup_repository()

@@ -55,6 +55,8 @@ Optional shell helper:
 newpy() { uvx cookiecutter https://github.com/ezpzbz/cookiecutter-uv.git --no-input project_name="$1"; }
 ```
 
+The post-generation hook runs `git init -b main`, `uv sync`, `pre-commit install` and makes a first commit. Each step fails soft and nothing is pushed. Set `COOKIECUTTER_SKIP_POST=1` to skip all of it.
+
 ### Per-machine overrides
 
 `~/.cookiecutterrc` overrides `cookiecutter.json`, so the JSON can stay generic if the fork is ever shared:
